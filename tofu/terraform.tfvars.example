@@ -1,0 +1,1 @@
+proxmox_endpoint = "https://192.0.2.0:8006"     # change to your proxmox address
