@@ -5,7 +5,7 @@ resource "proxmox_virtual_environment_vm" "node" {
   node_name = var.proxmox_node
 
   clone {
-    vm_id = var.template_id # the Rocky cloud-init template
+    vm_id = var.vm_template_id
     full  = true
   }
 
@@ -53,7 +53,7 @@ resource "proxmox_virtual_environment_container" "dns" {
   }
 
   disk {
-    datastore_id = var.datastore
+    datastore_id = "local-lvm"
     size         = 4
   }
 

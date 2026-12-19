@@ -32,3 +32,7 @@ variable "ssh_public_key" {
   type        = string
   description = "Public key for containers; the VMs already get theirs from the template"
 }
+
+variable "dns_server" {
+  type = string
+}
