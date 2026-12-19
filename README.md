@@ -93,14 +93,12 @@ homelab-infra/
 └── .github/workflows/         # CI pipelines
 ```
 
-To build the lab yourself, start with [docs/SETUP.md](docs/SETUP.md).
-
 ---
 
 ## Roadmap
 
 - [x] Proxmox host, VM and container templates
-- [ ] VMs and containers provisioned with OpenTofu
+- [x] VMs and containers provisioned with OpenTofu
 - [ ] Ansible foundation: base role, internal DNS, Execution Environment
 - [ ] GitHub repositories, GHCR, and a locked-down self-hosted lab runner
 - [ ] CI for this repository (lint, syntax check, `tofu validate`)
