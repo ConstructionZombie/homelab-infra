@@ -15,11 +15,11 @@ variable "proxmox_node" {
 }
 
 variable "vm_template_id" {
-  type        = integer
+  type        = number
   description = "the ID of the cloud-init template for VMs"
 }
 variable "container_template_id" {
-  type        = integer
+  type        = number
   description = "the ID of the template for containers"
 }
 
