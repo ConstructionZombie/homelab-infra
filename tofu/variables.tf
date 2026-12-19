@@ -14,12 +14,21 @@ variable "proxmox_node" {
   description = "Node name exactly as shown in the Proxmox sidebar"
 }
 
-variable "template_id" {
+variable "vm_template_id" {
   type        = integer
-  description = "the ID of the cloud-init template"
+  description = "the ID of the cloud-init template for VMs"
+}
+variable "container_template_id" {
+  type        = integer
+  description = "the ID of the template for containers"
 }
 
 variable "gateway" {
   type    = string
   default = "192.168.0.1"
+}
+
+variable "ssh_public_key" {
+  type        = string
+  description = "Public key for containers; the VMs already get theirs from the template"
 }

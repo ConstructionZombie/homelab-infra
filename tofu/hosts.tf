@@ -1,5 +1,5 @@
 variable "vms" {
-  description = "Map of hosts to configure upon."
+  description = "Map of VM hosts to configure upon."
   type        = map(any)
   default = {
     runner = {

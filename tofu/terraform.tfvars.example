@@ -1,4 +1,7 @@
-proxmox_endpoint = "https://192.0.2.2:8006"     # Your proxmox address
-template_id      = 100                          # The ID of the template you will be cloning from
-proxmox_node     = "pve"                        # Sidebar name of the node
-gateway          = "192.0.2.1"
+proxmox_endpoint      = "https://192.0.2.2:8006"     # Your proxmox address
+vm_template_id        = 100                          # The ID of the template you will be cloning from
+container_template_id = 101
+proxmox_node          = "pve"                        # Sidebar name of the node
+gateway               = "192.0.2.1"
+dns_server            = "192.0.2.3"
+ssh_public_key        = "ssh-ed25519 AAAA... you@workstation"

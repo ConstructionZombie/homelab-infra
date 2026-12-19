@@ -33,3 +33,45 @@ resource "proxmox_virtual_environment_vm" "node" {
 
   agent { enabled = true }
 }
+
+resource "proxmox_virtual_environment_container" "dns" {
+  node_name     = var.proxmox_node
+  vm_id         = 103
+  unprivileged  = true
+  start_on_boot = true
+
+  clone {
+    vm_id = var.container_template_id
+  }
+
+  cpu {
+    cores = 1
+  }
+
+  memory {
+    dedicated = 256
+  }
+
+  disk {
+    datastore_id = var.datastore
+    size         = 4
+  }
+
+  network_interface {
+    name   = "eth0"
+    bridge = "vmbr0"
+  }
+
+  initialization {
+    hostname = "dns"
+    ip_config {
+      ipv4 {
+        address = "192.168.0.200/24"
+        gateway = var.gateway
+      }
+    }
+    user_account {
+      keys = [var.ssh_public_key]
+    }
+  }
+}
