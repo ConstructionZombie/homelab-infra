@@ -6,7 +6,7 @@ Built by **Hunter Clements** as a hands-on portfolio project and preparation for
 
 <!-- Add CI status badges here once .github/workflows/infra-ci.yml exists. -->
 
-> **Status (December 2026):** Status (December 2026): Status (December 2026): the Proxmox host, templates, and OpenTofu provisioning are done. The Ansible foundation is in progress. See the [roadmap](#roadmap).
+> **Status (December 2026):** the Proxmox host, templates, and OpenTofu provisioning are done. The Ansible foundation is in progress. See the [roadmap](#roadmap).
 
 ---
 
