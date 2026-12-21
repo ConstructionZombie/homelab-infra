@@ -1,17 +1,12 @@
 # Homelab Platform: Proxmox, Ansible, CI/CD, and Kubernetes
 
-A single-host lab that builds a small, production-style platform entirely from code. OpenTofu
-provisions virtual machines on Proxmox, Ansible configures them and builds an upstream Kubernetes
-cluster with kubeadm, GitHub Actions tests and builds every change, and Argo CD deploys workloads
-from Git.
+A single-host lab that builds a small, production-style platform entirely from code. OpenTofu provisions virtual machines on Proxmox, Ansible configures them and builds an upstream Kubernetes cluster with kubeadm, GitHub Actions tests and builds every change, and Argo CD deploys workloads from Git.
 
-Built by **Hunter Clements** as a hands-on portfolio project and preparation for the Certified
-Kubernetes Administrator (CKA) exam. [LinkedIn](https://www.linkedin.com/in/hunter-clements-579128208/)
+Built by **Hunter Clements** as a hands-on portfolio project and preparation for the Certified Kubernetes Administrator (CKA) exam. [LinkedIn](https://www.linkedin.com/in/hunter-clements-579128208/)
 
 <!-- Add CI status badges here once .github/workflows/infra-ci.yml exists. -->
 
-> **Status (December 2026):** the Proxmox host and its VM and container templates are done.
-> Provisioning and the Ansible foundation are in progress. See the [roadmap](#roadmap).
+> **Status (December 2026):** Status (December 2026): Status (December 2026): the Proxmox host, templates, and OpenTofu provisioning are done. The Ansible foundation is in progress. See the [roadmap](#roadmap).
 
 ---
 
