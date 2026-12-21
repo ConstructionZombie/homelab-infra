@@ -1,8 +1,10 @@
 resource "proxmox_virtual_environment_vm" "node" {
-  for_each  = var.vms
-  name      = each.key
-  vm_id     = each.value.id
-  node_name = var.proxmox_node
+  for_each    = var.vms
+  name        = each.key
+  vm_id       = each.value.id
+  node_name   = var.proxmox_node
+  description = "Managed by Homelab repo"
+  tags        = each.value.tags
 
   clone {
     vm_id = var.vm_template_id
@@ -39,6 +41,9 @@ resource "proxmox_virtual_environment_container" "dns" {
   vm_id         = 103
   unprivileged  = true
   start_on_boot = true
+  description   = "Managed by Homelab repo"
+  tags          = ["dns"]
+
 
   clone {
     vm_id = var.container_template_id
