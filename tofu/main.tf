@@ -71,7 +71,7 @@ resource "proxmox_virtual_environment_container" "dns" {
     hostname = "dns"
     ip_config {
       ipv4 {
-        address = "192.168.0.200/24"
+        address = "192.168.0.200/24" #TODO: un-magic this over to the var.dns_server when ansible is available
         gateway = var.gateway
       }
     }
@@ -79,4 +79,11 @@ resource "proxmox_virtual_environment_container" "dns" {
       keys = [var.ssh_public_key]
     }
   }
+}
+
+output "inventory" {
+  value = merge(
+    { for name, vm in var.vms : name => vm.ip },
+    { "dns" = "192.168.0.200" } #TODO: un-magic this over to the var.dns_server when ansible is available
+  )
 }
