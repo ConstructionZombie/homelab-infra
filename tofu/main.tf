@@ -1,8 +1,10 @@
 resource "proxmox_virtual_environment_vm" "node" {
-  for_each  = var.vms
-  name      = each.key
-  vm_id     = each.value.id
-  node_name = var.proxmox_node
+  for_each    = var.vms
+  name        = each.key
+  vm_id       = each.value.id
+  node_name   = var.proxmox_node
+  description = "Managed by Homelab repo"
+  tags        = each.value.tags
 
   clone {
     vm_id = var.vm_template_id
@@ -39,6 +41,9 @@ resource "proxmox_virtual_environment_container" "dns" {
   vm_id         = 103
   unprivileged  = true
   start_on_boot = true
+  description   = "Managed by Homelab repo"
+  tags          = ["dns"]
+
 
   clone {
     vm_id = var.container_template_id
@@ -66,7 +71,7 @@ resource "proxmox_virtual_environment_container" "dns" {
     hostname = "dns"
     ip_config {
       ipv4 {
-        address = "192.168.0.200/24"
+        address = "192.168.0.200/24" #TODO: un-magic this over to the var.dns_server when ansible is available
         gateway = var.gateway
       }
     }
@@ -74,4 +79,11 @@ resource "proxmox_virtual_environment_container" "dns" {
       keys = [var.ssh_public_key]
     }
   }
+}
+
+output "inventory" {
+  value = merge(
+    { for name, vm in var.vms : name => vm.ip },
+    { "dns" = "192.168.0.200" } #TODO: un-magic this over to the var.dns_server when ansible is available
+  )
 }
