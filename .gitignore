@@ -5,3 +5,5 @@
 ansible/ansible.cfg
 ansible/inventory/group_vars/all/vault.yml
 ansible-exec/context/
+ansible/ansible-navigator.log
+site-artifact-*
