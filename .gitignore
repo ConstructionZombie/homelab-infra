@@ -4,3 +4,4 @@
 *.tfstate.*
 ansible/ansible.cfg
 ansible/inventory/group_vars/all/vault.yml
+ansible-exec/context/
