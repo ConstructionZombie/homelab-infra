@@ -1,0 +1,3 @@
+timezone: America/Indiana/Indianapolis
+chrony_servers:
+  - 192.168.0.30

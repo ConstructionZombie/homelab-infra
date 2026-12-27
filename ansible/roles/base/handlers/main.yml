@@ -1,3 +1,23 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # handlers file for roles/base
+- name: Restart chrony
+  ansible.builtin.service:
+    name: chronyd
+    enabled: true
+    state: restarted
+  tags: [base, time]
+
+- name: Restart sshd
+  ansible.builtin.service:
+    name: sshd
+    enabled: true
+    state: restarted
+  tags: [base, ssh]
+
+- name: check firewalld enabled
+  ansible.builtin.service:
+    name: firewalld
+    enabled: true
+    state: started
+  tags: [base, firewall]

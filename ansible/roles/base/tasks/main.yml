@@ -1,3 +1,41 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # tasks file for roles/base
+
+- name: Install baseline packages
+  ansible.builtin.dnf:
+    name: [vim, curl, tar, firewalld, chrony, container-selinux]
+    state: present
+
+- name: Set timezone to US East
+  community.general.timezone:
+    name: "{{ timezone }}"
+  tags: [time]
+
+- name: Set chrony config to use Proxmox
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart chrony
+  when: ansible_facts['virtualization_type'] != 'lxc'
+  tags: [time]
+
+- name: Firewall options
+  ansible.posix.firewalld:
+    service: ssh
+    state: enabled
+    permanent: true
+    immediate: true
+    offline: true
+  notify: check firewalld enabled
+  tags: [firewall]
+
+- name: SSH options
+  ansible.builtin.copy:
+    src: 00-sshd_hardening.conf
+    dest: /etc/ssh/sshd_config.d/00-sshd_hardening.conf
+  notify: Restart sshd
+  tags: [ssh]
