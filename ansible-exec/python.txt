@@ -1,0 +1,4 @@
+kubernetes
+jsonpatch
+ansible-lint
+yamllint
