@@ -7,7 +7,7 @@
     name: [vim, curl, tar, firewalld, chrony, container-selinux]
     state: present
 
-- name: Set timezone to US East
+- name: Set timezone
   community.general.timezone:
     name: "{{ timezone }}"
   tags: [time]
