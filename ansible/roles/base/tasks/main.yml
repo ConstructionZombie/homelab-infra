@@ -23,14 +23,11 @@
   when: ansible_facts['virtualization_type'] != 'lxc'
   tags: [time]
 
-- name: Firewall options
-  ansible.posix.firewalld:
-    service: ssh
-    state: enabled
-    permanent: true
-    immediate: true
-    offline: true
-  notify: check firewalld enabled
+- name: Ensure firewalld is running and enabled
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
   tags: [firewall]
 
 - name: SSH options

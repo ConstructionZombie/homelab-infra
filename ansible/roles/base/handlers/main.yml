@@ -14,10 +14,3 @@
     enabled: true
     state: restarted
   tags: [base, ssh]
-
-- name: check firewalld enabled
-  ansible.builtin.service:
-    name: firewalld
-    enabled: true
-    state: started
-  tags: [base, firewall]
