@@ -1,0 +1,28 @@
+# Managed by Ansible. Local changes will be overwritten.
+
+# Listen on the LAN address and loopback only
+listen-address=127.0.0.1,{{ ansible_host }}
+bind-interfaces
+
+# Lab domain: answer locally and never forward these names upstream
+domain={{ dns_domain }}
+local=/{{ dns_domain }}/
+
+# Everything else goes to the upstream resolver, not resolv.conf
+no-resolv
+{% for server in dns_upstream_servers %}
+server={{ server }}
+{% endfor %}
+domain-needed
+bogus-priv
+cache-size=1000
+
+# One record per inventory host
+{% for host in groups['all'] | sort %}
+host-record={{ host }}.{{ dns_domain }},{{ hostvars[host].ansible_host }}
+{% endfor %}
+
+# Extra names
+{% for record in dns_extra_records %}
+host-record={{ record.name }}.{{ dns_domain }},{{ record.ip }}
+{% endfor %}

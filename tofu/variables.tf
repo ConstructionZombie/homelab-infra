@@ -33,6 +33,6 @@ variable "ssh_public_key" {
   description = "Public key for containers; the VMs already get theirs from the template"
 }
 
-variable "dns_server" {
-  type = string
+variable "dns_servers" {
+  type = list(string)
 }

@@ -1,3 +1,38 @@
 # SPDX-License-Identifier: MIT-0
 ---
 # tasks file for roles/dnsmasq
+
+- name: Install dnsmasq
+  ansible.builtin.dnf:
+    name: dnsmasq
+    state: present
+
+- name: Make sure dnsmasq reads /etc/dnsmasq.d
+  ansible.builtin.lineinfile:
+    path: /etc/dnsmasq.conf
+    regexp: '^#?conf-dir=/etc/dnsmasq.d'
+    line: conf-dir=/etc/dnsmasq.d,.rpmnew,.rpmsave,.rpmorig
+  notify: Restart dnsmasq
+
+- name: Write the lab DNS configuration
+  ansible.builtin.template:
+    src: lab.conf.j2
+    dest: /etc/dnsmasq.d/lab.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: dnsmasq --test --conf-file=%s
+  notify: Restart dnsmasq
+
+- name: Ensure dnsmasq is running and enabled
+  ansible.builtin.service:
+    name: dnsmasq
+    state: started
+    enabled: true
+
+- name: Allow DNS through the firewall
+  ansible.posix.firewalld:
+    service: dns
+    state: enabled
+    permanent: true
+    immediate: true

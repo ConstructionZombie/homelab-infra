@@ -1,0 +1,8 @@
+---
+dns_domain: home.arpa
+dns_upstream_servers:
+  - 192.168.0.1            # either your router or any upstream DNS provider works.
+  - 1.1.1.1
+dns_extra_records:
+  - { name: k8s-api, ip: 192.168.0.210 }
+  - { name: pve, ip: 192.168.0.30 }
