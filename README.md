@@ -94,7 +94,7 @@ homelab-infra/
 
 - [x] Proxmox host, VM and container templates
 - [x] VMs and containers provisioned with OpenTofu
-- [ ] Ansible foundation: base role, internal DNS, Execution Environment
+- [x] Ansible foundation: base role, internal DNS, Execution Environment
 - [ ] GitHub repositories, GHCR, and a locked-down self-hosted lab runner
 - [ ] CI for this repository (lint, syntax check, `tofu validate`)
 - [ ] Kubernetes cluster built with kubeadm by Ansible: Calico, MetalLB, NFS storage, rolling upgrades
