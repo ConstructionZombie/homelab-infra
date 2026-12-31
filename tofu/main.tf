@@ -30,7 +30,10 @@ resource "proxmox_virtual_environment_vm" "node" {
         gateway = var.gateway
       }
     }
-    dns { servers = [var.dns_server] }
+    dns {
+      domain  = "home.arpa"
+      servers = var.dns_servers
+    }
   }
 
   agent { enabled = true }

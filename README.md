@@ -6,7 +6,7 @@ Built by **Hunter Clements** as a hands-on portfolio project and preparation for
 
 <!-- Add CI status badges here once .github/workflows/infra-ci.yml exists. -->
 
-> **Status (December 2026):** the Proxmox host, templates, and OpenTofu provisioning are done. The Ansible foundation is in progress. See the [roadmap](#roadmap).
+> **Status (December 2026):** The Ansible foundation done with base roles and dns roles available. See the [roadmap](#roadmap).
 
 ---
 
@@ -94,7 +94,7 @@ homelab-infra/
 
 - [x] Proxmox host, VM and container templates
 - [x] VMs and containers provisioned with OpenTofu
-- [ ] Ansible foundation: base role, internal DNS, Execution Environment
+- [x] Ansible foundation: base role, internal DNS, Execution Environment
 - [ ] GitHub repositories, GHCR, and a locked-down self-hosted lab runner
 - [ ] CI for this repository (lint, syntax check, `tofu validate`)
 - [ ] Kubernetes cluster built with kubeadm by Ansible: Calico, MetalLB, NFS storage, rolling upgrades

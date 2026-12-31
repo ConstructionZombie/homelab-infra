@@ -1,0 +1,36 @@
+---
+- name: Base configuration for all hosts
+  hosts: all
+  roles:
+    - role: base
+      tags: [base]
+
+- name: Internal DNS
+  hosts: dns_servers
+  roles:
+    - role: dnsmasq
+      tags: [dnsmasq]
+
+- name: Prepare Kubernetes nodes
+  hosts: k8s
+  roles:
+    - role: k8s_node
+      tags: [k8s_node]
+
+- name: Kubernetes control plane
+  hosts: k8s_control_plane
+  roles:
+    - role: k8s_control_plane
+      tags: [k8s_control_plane]
+
+- name: Kubernetes workers
+  hosts: k8s_workers
+  roles:
+    - role: k8s_worker
+      tags: [k8s_worker]
+
+- name: Cluster add-ons
+  hosts: k8s_control_plane
+  roles:
+    - role: k8s_addons
+      tags: [k8s_addons]

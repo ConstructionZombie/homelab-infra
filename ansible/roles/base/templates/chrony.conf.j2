@@ -1,0 +1,13 @@
+# Managed by Ansible. Local changes will be overwritten.
+{% for server in chrony_servers %}
+server {{ server }} iburst
+{% endfor %}
+
+sourcedir /run/chrony-dhcp
+driftfile /var/lib/chrony/drift
+makestep 1.0 3
+rtcsync
+ntsdumpdir /var/lib/chrony
+keyfile /etc/chrony.keys
+leapsectz right/UTC
+logdir /var/log/chrony

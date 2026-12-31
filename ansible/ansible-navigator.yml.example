@@ -1,0 +1,18 @@
+---
+ansible-navigator:
+  mode: stdout
+  playbook-artifact:
+    enable: false
+  execution-environment:
+    image: [name of your ee]
+    pull:
+      policy: never
+    environment-variables:
+      pass:
+        - SSH_AUTH_SOCK
+      set:
+        ANSIBLE_VAULT_PASSWORD_FILE: /tmp/vault_pass
+    volume-mounts:
+      - src: /home/[your home directory]/.vault_pass
+        dest: /tmp/vault_pass
+        options: ro

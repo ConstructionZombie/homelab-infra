@@ -1,0 +1,4 @@
+kubernetes==37.0.3
+jsonpatch==1.49
+ansible-lint==26.11.1
+yamllint==1.38.0
